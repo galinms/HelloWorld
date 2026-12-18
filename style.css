@@ -1,0 +1,53 @@
+.container {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.fon img {
+    display: block;
+}
+
+.Roman {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.snowD {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.snow {
+    position: absolute;
+    bottom: -140px;
+    left: 0;
+}
+
+.animas {
+    animation: moveDown 5s linear forwards;
+}
+
+.animad {
+    animation: moveUp 5s linear forwards;
+}
+
+@keyframes moveDown {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(1010px); /* на сколько вниз сдвинуть */
+    }
+}
+
+@keyframes moveUp {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-90px); /* на сколько вниз сдвинуть */
+    }
+}
