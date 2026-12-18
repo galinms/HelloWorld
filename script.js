@@ -98,9 +98,10 @@ function snow1() {
 }
 
 function snow2() {
-    document.getElementById("faceEat").innerHTML = '<img src="images/Roman/eat1.png" class="eat" width="300">';
+    document.getElementById("faceEat").innerHTML = '<div class="eat"><div id="eatC"><img src="images/Roman/eat1.png" width="300"></div></div>';
     document.getElementById("snow").innerHTML = "";
     document.getElementById("snowS").innerHTML = "<img src=\"images/snow.png\" class=\"eat\" width=\"1000\">";
+    romaneEat();
     mode += 1;
     setTimeout(anim, 5000);
 }
@@ -109,4 +110,17 @@ function snow3() {
     document.getElementById("faceA").innerHTML = '<img src="images/Roman/A.png" width="150">';
     mode += 1;
     setTimeout(anim, 1000);
+}
+
+function romaneEat() {
+
+    if (count % 2 === 0) document.getElementById("eatC").innerHTML = '<img src="images/Roman/eat1.png" width="300">';
+    else document.getElementById("eatC").innerHTML = '<img src="images/Roman/eat2.png" width="300">';
+
+    count += 1;
+    if (count === 25) {
+        count = 0;
+        return;
+    }
+    setTimeout(romaneEat, 200);
 }
