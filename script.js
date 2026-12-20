@@ -1,126 +1,182 @@
-var mode = 0;
+const IMG = {
+  face: "images/Roman/face.png",
+  handup: "images/Roman/handup.png",
+  eat1: "images/Roman/eat1.png",
+  eat2: "images/Roman/eat2.png",
+  a: "images/Roman/A.png",
+  snowDown: "images/snow down.png",
+  snow: "images/snow.png",
+  snowman: "images/snowman.png",
+  tree: "images/tree.png",
+  coca: "images/coca cola.png",
+};
 
-function anim() {
-     switch (mode) {
-        case 0:
-        case 5: {
-            romanClick();
-            break;
-        }
-        case 6:
-        case 1: {
-            snow1();
-            break;
-        }
-        case 2:
-        case 7: {
-            snow2();
-            break;
-        }
-        case 3: {
-            snow3();
-            break;
-        }
-        case 4: {
-            document.getElementById("snowman").innerHTML = '<img src="images/snowman.png" width="150">';
-            document.getElementById("faceA").innerHTML = '';
-            document.getElementById("face").innerHTML = '<img src="images/Roman/face.png" width="300" onclick="anim()">';
-            mode = 5;
-            break;
-        }
-        case 8: {
-            document.getElementById("faceEat").innerHTML = "";
-            document.getElementById("faceA2").innerHTML = '<img src="images/Roman/A.png" width="150">';
-            mode += 1;
-            setTimeout(anim, 1000);
-            break;
-        }
-        case 9: {
-            document.getElementById("tree").innerHTML = '<img src="images/tree.png" width="150">';
-            document.getElementById("faceA2").innerHTML = '';
-            
-            document.getElementById("face2").innerHTML = '<img src="images/Roman/face.png" width="300" onclick="anim()">';
-            mode += 1;
-
-            break;
-        }
-        case 10: {
-            romanClick2();
-            break;
-        }
-        case 11: {
-            document.getElementById("face2").innerHTML = "<img src=\"images/Roman/face.png\" width=\"300\" onclick=\"anim()\">";
-            mode = 10;
-            break;
-        }
-        default: {
-            break;
-        }
-     }
+for (const src of Object.values(IMG)) {
+  const img = new Image();
+  img.src = src;
 }
 
-var count = 0;
+let id = (id) => document.getElementById(id);
+
+let face = id("face"),
+  faceA = id("faceA"),
+  faceA2 = id("faceA2"),
+  face2 = id("face2"),
+  faceEat = id("faceEat"),
+  snowman = id("snowman"),
+  tree = id("tree"),
+  down = id("down"),
+  snow = id("snow"),
+  snowS = id("snowS"),
+  eatC = id("eatC"),
+  coca = id("coca");
+
+let flags = [];
+
+function playAudio(url) {
+  if (flags.includes(url)) return;
+  flags.push(url);
+
+  let audio = new Audio(url);
+  audio.loop = true;
+  audio.play();
+}
+
+let mode = 0;
+
+function anim() {
+  switch (mode) {
+    case 0:
+    case 5: {
+      playAudio("Other/music.mp3");
+      coca.innerHTML =
+        '<img src="images/coca cola.png" class="rotate" height="300">';
+      romanClick();
+      break;
+    }
+    case 6:
+    case 1: {
+      snow1();
+      break;
+    }
+    case 2:
+    case 7: {
+      snow2();
+      break;
+    }
+    case 3: {
+      snow3();
+      break;
+    }
+    case 4: {
+      snowman.innerHTML = '<img src="images/snowman.png" width="150">';
+      faceA.innerHTML = "";
+      face.innerHTML =
+        '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+      mode = 5;
+      break;
+    }
+    case 8: {
+      faceEat.innerHTML = "";
+      faceA2.innerHTML = '<img src="images/Roman/A.png" width="150">';
+      mode += 1;
+      setTimeout(anim, 1000);
+      break;
+    }
+    case 9: {
+      tree.innerHTML = '<img src="images/tree.png" width="150">';
+      faceA2.innerHTML = "";
+
+      face2.innerHTML =
+        '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+      mode += 1;
+
+      break;
+    }
+    case 10: {
+      romanClick2();
+      break;
+    }
+    case 11: {
+      face2.innerHTML =
+        '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+      mode = 10;
+      break;
+    }
+    default: {
+      break;
+    }
+  }
+}
+
+let count = 0;
 
 function romanClick() {
-        if (count % 2 == 0) document.getElementById("face").innerHTML = "<img src=\"images/Roman/handup.png\" width=\"300\">";
-        else document.getElementById("face").innerHTML = "<img src=\"images/Roman/face.png\" width=\"300\">";
+  if (count % 2 == 0)
+    face.innerHTML = '<img src="images/Roman/handup.png" width="300">';
+  else face.innerHTML = '<img src="images/Roman/face.png" width="300">';
 
-        count += 1;
-        if (count === 10) {
-            count = 0;
-            mode += 1;
-            anim();
-            return;
-        }
-        setTimeout(romanClick, 100);
+  count += 1;
+  if (count === 10) {
+    count = 0;
+    mode += 1;
+    anim();
+    return;
+  }
+  setTimeout(romanClick, 100);
 }
 
 function romanClick2() {
-        if (count % 2 == 0) document.getElementById("face2").innerHTML = "<img src=\"images/Roman/handup.png\" width=\"300\">";
-        else document.getElementById("face2").innerHTML = "<img src=\"images/Roman/face.png\" width=\"300\">";
+  if (count % 2 == 0)
+    face2.innerHTML = '<img src="images/Roman/handup.png" width="300">';
+  else face2.innerHTML = '<img src="images/Roman/face.png" width="300">';
 
-        count += 1;
-        if (count === 10) {
-            count = 0;
-            mode += 1;
-            anim();
-            return;
-        }
-        setTimeout(romanClick2, 100);
+  count += 1;
+  if (count === 10) {
+    count = 0;
+    mode += 1;
+    anim();
+    return;
+  }
+  setTimeout(romanClick2, 100);
 }
 
 function snow1() {
-    document.getElementById("down").innerHTML = "<img src=\"images/snow down.png\" class=\"animas\" height=\"1000\">";
-    document.getElementById("snow").innerHTML = "<img src=\"images/snow.png\" class=\"animad\" width=\"1000\">";
-    document.getElementById("face").innerHTML = "";
-    mode += 1;
-    setTimeout(anim, 5000);
+  down.innerHTML =
+    '<img src="images/snow down.png" class="animas" height="1000">';
+  snow.innerHTML = '<img src="images/snow.png" class="animad" width="1000">';
+  face.innerHTML = "";
+  mode += 1;
+  setTimeout(anim, 5000);
 }
 
 function snow2() {
-    document.getElementById("faceEat").innerHTML = '<div class="eat"><div id="eatC"><img src="images/Roman/eat1.png" width="300"></div></div>';
-    document.getElementById("snow").innerHTML = "";
-    document.getElementById("snowS").innerHTML = "<img src=\"images/snow.png\" class=\"eat\" width=\"1000\">";
-    romaneEat();
-    mode += 1;
-    setTimeout(anim, 5000);
+  faceEat.innerHTML =
+    '<div class="eat"><div id="eatC"><img src="images/Roman/eat1.png" width="300"></div></div>';
+  snow.innerHTML = "";
+  snowS.innerHTML = '<img src="images/snow.png" class="eat" width="1000">';
+
+  eatC = id("eatC");
+  romaneEat();
+  mode += 1;
+  setTimeout(anim, 5000);
 }
 function snow3() {
-    document.getElementById("faceEat").innerHTML = "";
-    document.getElementById("faceA").innerHTML = '<img src="images/Roman/A.png" width="150">';
-    mode += 1;
-    setTimeout(anim, 1000);
+  faceEat.innerHTML = "";
+  faceA.innerHTML = '<img src="images/Roman/A.png" width="150">';
+  mode += 1;
+  setTimeout(anim, 1000);
 }
 
 function romaneEat() {
+  if (count % 2 === 0)
+    eatC.innerHTML = '<img src="images/Roman/eat1.png" width="300">';
+  else eatC.innerHTML = '<img src="images/Roman/eat2.png" width="300">';
 
-    if (count % 2 === 0) document.getElementById("eatC").innerHTML = '<img src="images/Roman/eat1.png" width="300">';
-    else document.getElementById("eatC").innerHTML = '<img src="images/Roman/eat2.png" width="300">';
-
-    count += 1;
-    if (count === 25) {
-        count = 0;
-        return;
-    }
-    setTimeout(romaneEat, 200);
+  count += 1;
+  if (count === 25) {
+    count = 0;
+    return;
+  }
+  setTimeout(romaneEat, 200);
 }

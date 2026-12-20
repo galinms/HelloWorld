@@ -4,7 +4,7 @@
     overflow: hidden;
 }
 
-.fon img {
+#fon img {
     display: block;
 }
 
@@ -60,6 +60,7 @@
     position: absolute;
     bottom: -50px;
     left: 0;
+    overflow: hidden;
 }
 
 .snow {
@@ -80,10 +81,24 @@
     animation: moveRight 5s linear forwards;
 }
 
+.eat2 {
+    animation: moveLeft 5s linear forwards;
+}
+
+.rotate {
+    animation: rotation 10s infinite linear;
+}
+
+.coca {
+    position: relative;
+    left: 10%;
+}
+
 @keyframes moveDown {
     from {
         transform: translateY(0);
     }
+
     to {
         transform: translateY(1010px);
     }
@@ -93,6 +108,7 @@
     from {
         transform: translateY(0);
     }
+
     to {
         transform: translateY(-90px);
     }
@@ -102,7 +118,28 @@
     from {
         transform: translateX(0);
     }
+
     to {
         transform: translateX(1000px);
+    }
+}
+
+@keyframes moveLeft {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-1000px);
+    }
+}
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
     }
 }
