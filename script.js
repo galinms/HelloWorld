@@ -8,8 +8,10 @@ const IMG = {
   snow: "images/snow.png",
   snowman: "images/snowman.png",
   tree: "images/tree.png",
+  tree2: "images/tree2.png",
   coca: "images/coca cola.png",
   arrow: "images/arrow.png",
+  gift: "images/gift.png",
 };
 
 for (const src of Object.values(IMG)) {
@@ -96,6 +98,8 @@ function anim() {
     }
     case 9: {
       tree.innerHTML = '<img src="images/tree.png" width="150">';
+      gift.innerHTML =
+        '<img src="images/gift.png" alt="" onclick="giftClick()" width="100">';
       faceA2.innerHTML = "";
 
       setTimeout(() => {
@@ -192,4 +196,24 @@ function romaneEat() {
     return;
   }
   setTimeout(romaneEat, 200);
+}
+
+let shakeCount = 0;
+
+function giftClick() {
+  if (shakeCount === 5) return;
+  shakeCount += 1;
+
+  gift.innerHTML =
+    '<img src="images/gift.png" alt="" class="shake" width="100">';
+
+  setTimeout(() => {
+    if (shakeCount !== 5)
+      gift.innerHTML =
+        '<img src="images/gift.png" alt="" onclick="giftClick()" width="100">';
+    else {
+      gift.innerHTML = "";
+      tree.innerHTML = '<img src="images/tree2.png" width="150">';
+    }
+  }, 500);
 }
