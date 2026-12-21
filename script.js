@@ -9,6 +9,7 @@ const IMG = {
   snowman: "images/snowman.png",
   tree: "images/tree.png",
   coca: "images/coca cola.png",
+  arrow: "images/arrow.png",
 };
 
 for (const src of Object.values(IMG)) {
@@ -29,7 +30,8 @@ let face = id("face"),
   snow = id("snow"),
   snowS = id("snowS"),
   eatC = id("eatC"),
-  coca = id("coca");
+  coca = id("coca"),
+  arrow = id("arrow");
 
 let flags = [];
 
@@ -46,11 +48,16 @@ let mode = 0;
 
 function anim() {
   switch (mode) {
-    case 0:
-    case 5: {
+    case 0: {
       playAudio("Other/music.mp3");
       coca.innerHTML =
         '<img src="images/coca cola.png" class="rotate" height="300">';
+      arrow.innerHTML = "";
+      romanClick();
+      break;
+    }
+    case 5: {
+      arrow.innerHTML = "";
       romanClick();
       break;
     }
@@ -71,8 +78,12 @@ function anim() {
     case 4: {
       snowman.innerHTML = '<img src="images/snowman.png" width="150">';
       faceA.innerHTML = "";
-      face.innerHTML =
-        '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+      setTimeout(() => {
+        face.innerHTML =
+          '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+        arrow.innerHTML =
+          '<img src="images/arrow.png" class="arrowAnim" alt="" width="100">';
+      }, 500);
       mode = 5;
       break;
     }
@@ -87,8 +98,10 @@ function anim() {
       tree.innerHTML = '<img src="images/tree.png" width="150">';
       faceA2.innerHTML = "";
 
-      face2.innerHTML =
-        '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+      setTimeout(() => {
+        face2.innerHTML =
+          '<img src="images/Roman/face.png" width="300" onclick="anim()">';
+      }, 500);
       mode += 1;
 
       break;

@@ -22,13 +22,13 @@
 
 .RomanA {
     position: absolute;
-    bottom: 50%;
+    bottom: 0;
     left: 258px;
 }
 
 .RomanA2 {
     position: absolute;
-    bottom: 50%;
+    bottom: 0;
     left: 592px;
 }
 
@@ -69,6 +69,12 @@
     left: 0;
 }
 
+.arrow {
+    position: absolute;
+    left: 90px;
+    bottom: 250px;
+}
+
 .animas {
     animation: moveDown 5s linear forwards;
 }
@@ -94,6 +100,10 @@
     left: 10%;
 }
 
+.arrowAnim {
+    animation: moveUp 0.8s ease-in-out infinite alternate;
+}
+
 @keyframes moveDown {
     from {
         transform: translateY(0);
@@ -113,6 +123,7 @@
         transform: translateY(-90px);
     }
 }
+
 
 @keyframes moveRight {
     from {
