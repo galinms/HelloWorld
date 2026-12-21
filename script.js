@@ -2,7 +2,7 @@ const IMG = {
   face: "images/Roman/face.png",
   handup: "images/Roman/handup.png",
   eat1: "images/Roman/eat1.png",
-  eat2: "images/Roman/eat2.png",
+  eat2: "images/Roman/eat22.png",
   a: "images/Roman/A.png",
   snowDown: "images/snow down.png",
   snow: "images/snow.png",
@@ -188,7 +188,7 @@ function snow3() {
 function romaneEat() {
   if (count % 2 === 0)
     eatC.innerHTML = '<img src="images/Roman/eat1.png" width="300">';
-  else eatC.innerHTML = '<img src="images/Roman/eat2.png" width="300">';
+  else eatC.innerHTML = '<img src="images/Roman/eat22.png" width="300">';
 
   count += 1;
   if (count === 25) {
